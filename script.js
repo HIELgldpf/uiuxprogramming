@@ -1,3 +1,4 @@
+
 const tabs = document.querySelectorAll(".speedrun-tab");
 const panels = document.querySelectorAll(".tab-panel");
 
@@ -17,7 +18,13 @@ const savePlanMessage = document.querySelector("#save-plan-message");
 const planList = document.querySelector("#plan-list");
 const planCount = document.querySelector("#plan-count");
 const planEmpty = document.querySelector("#plan-empty");
+const planNoResults = document.querySelector("#plan-no-results");
 const planMessage = document.querySelector("#plan-message");
+const planFilterButtons = document.querySelectorAll(".plan-filter");
+
+const navToggle = document.querySelector("#nav-toggle");
+const sideNav = document.querySelector("#side-nav");
+const navLinks = document.querySelectorAll("#side-nav a");
 
 const typeNames = {
     "rsg-any": "RSG Any%",
@@ -50,7 +57,77 @@ const experienceNames = {
 
 const STORAGE_KEY = "minecraftSpeedrunPracticePlans";
 
-// 저장된 계획 불러오기
+let currentPlanFilter = "all";
+
+// ======================================
+// 내비게이션 기능
+// ======================================
+
+// 현재 주소의 해시를 기준으로 메뉴 표시
+function updateCurrentNav() {
+    let currentHash = window.location.hash;
+
+    if (!currentHash) {
+        currentHash = "#about";
+    }
+
+    navLinks.forEach(function (link) {
+        if (link.getAttribute("href") === currentHash) {
+            link.classList.add("current");
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.classList.remove("current");
+            link.removeAttribute("aria-current");
+        }
+    });
+}
+
+// 모바일 메뉴 열기 및 닫기
+function updateNavForViewport() {
+    const isMobile = window.innerWidth <= 650;
+
+    if (isMobile) {
+        sideNav.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.textContent = "목차 열기";
+    } else {
+        sideNav.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "true");
+        navToggle.textContent = "목차 닫기";
+    }
+}
+
+navToggle.addEventListener("click", function () {
+    const isOpen = sideNav.classList.toggle("is-open");
+
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+    navToggle.textContent = isOpen ? "목차 닫기" : "목차 열기";
+});
+
+// 메뉴를 선택하면 현재 위치를 갱신하고 모바일 메뉴 닫기
+navLinks.forEach(function (link) {
+    link.addEventListener("click", function () {
+        updateCurrentNav();
+
+        if (window.innerWidth <= 650) {
+            sideNav.classList.remove("is-open");
+            navToggle.setAttribute("aria-expanded", "false");
+            navToggle.textContent = "목차 열기";
+        }
+    });
+});
+
+// 브라우저 뒤로 가기, 앞으로 가기, 해시 변경 처리
+window.addEventListener("hashchange", updateCurrentNav);
+window.addEventListener("resize", updateNavForViewport);
+
+updateCurrentNav();
+updateNavForViewport();
+
+// ======================================
+// 저장된 계획 불러오기 및 저장
+// ======================================
+
 function loadPlans() {
     try {
         const savedPlans = localStorage.getItem(STORAGE_KEY);
@@ -90,7 +167,10 @@ function savePlans() {
     }
 }
 
+// ======================================
 // 탭 전환
+// ======================================
+
 tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
         const selectedTab = tab.dataset.tab;
@@ -108,6 +188,10 @@ tabs.forEach(function (tab) {
         });
     });
 });
+
+// ======================================
+// 연습 준비 기능
+// ======================================
 
 // 버전 선택 목록 변경
 function updateVersions() {
@@ -253,14 +337,39 @@ document.querySelector("#flow-restart-button").addEventListener("click", functio
     showFlowStep("start");
 });
 
+// ======================================
+// 연습 목록 필터 및 표시
+// ======================================
+
+// 현재 필터에 맞는 계획만 가져오기
+function getFilteredPlans() {
+    if (currentPlanFilter === "all") {
+        return practicePlans;
+    }
+
+    return practicePlans.filter(function (plan) {
+        return plan.type.startsWith(currentPlanFilter);
+    });
+}
+
 // 연습 계획 목록 표시
 function renderPlans() {
     planList.replaceChildren();
 
-    planCount.textContent = "저장된 계획: " + practicePlans.length + "개";
+    const filteredPlans = getFilteredPlans();
+
+    planCount.textContent =
+        "표시된 계획: " + filteredPlans.length +
+        "개 / 전체 " + practicePlans.length + "개";
+
+    // 저장된 계획 자체가 없는 경우
     planEmpty.hidden = practicePlans.length !== 0;
 
-    practicePlans.forEach(function (plan) {
+    // 저장된 계획은 있지만 필터 결과가 없는 경우
+    planNoResults.hidden =
+        practicePlans.length === 0 || filteredPlans.length !== 0;
+
+    filteredPlans.forEach(function (plan) {
         const card = document.createElement("article");
         card.className = "plan-card";
 
@@ -293,6 +402,23 @@ function renderPlans() {
         planList.appendChild(card);
     });
 }
+
+// 필터 버튼 선택
+planFilterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        currentPlanFilter = button.dataset.filter;
+
+        planFilterButtons.forEach(function (item) {
+            const isSelected = item === button;
+
+            item.classList.toggle("active", isSelected);
+            item.setAttribute("aria-pressed", String(isSelected));
+        });
+
+        planMessage.textContent = "";
+        renderPlans();
+    });
+});
 
 // 연습 계획 저장
 savePlanButton.addEventListener("click", function () {
@@ -519,7 +645,6 @@ replyCheck.addEventListener("change", function () {
 function validateFeedbackForm() {
     let isValid = true;
 
-    // 의견 유형 확인
     if (feedbackCategory.value === "") {
         showError(
             feedbackCategory,
@@ -531,7 +656,6 @@ function validateFeedbackForm() {
         clearError(feedbackCategory, categoryError);
     }
 
-    // 의견 내용 확인
     const opinion = opinionInput.value.trim();
 
     if (opinion.length < 10) {
@@ -552,7 +676,6 @@ function validateFeedbackForm() {
         clearError(opinionInput, opinionError);
     }
 
-    // 이메일 체크박스를 선택한 경우에만 이메일 검증
     if (replyCheck.checked) {
         if (emailInput.value.trim() === "") {
             showError(
@@ -609,7 +732,6 @@ feedbackForm.addEventListener("submit", function (event) {
     feedbackMessage.textContent = "";
     feedbackMessage.className = "";
 
-    // 입력값 검증
     if (!validateFeedbackForm()) {
         feedbackMessage.textContent = "입력 내용을 확인해주세요.";
         feedbackMessage.className = "feedback-error";

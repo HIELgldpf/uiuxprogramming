@@ -1,3 +1,4 @@
+
 /* =========================
    기본 설정
 ========================= */
@@ -114,6 +115,13 @@ aside {
     box-shadow: 0 5px 18px rgba(42, 83, 130, 0.06);
 }
 
+.nav-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
 aside h2 {
     margin: 0 0 16px;
     color: #3976b7;
@@ -121,10 +129,24 @@ aside h2 {
     letter-spacing: 2px;
 }
 
-aside nav {
+.nav-toggle {
+    display: none;
+    padding: 7px 10px;
+    color: #28649e;
+    background: #e8f2ff;
+    border: 1px solid #c8def8;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+aside nav ul {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 aside nav a {
@@ -143,6 +165,20 @@ aside nav a {
 aside nav a:hover {
     background: #e8f2ff;
     color: #1762b5;
+}
+
+aside nav a.current,
+aside nav a[aria-current="location"] {
+    color: #155da7;
+    background: #dcecff;
+    box-shadow: inset 3px 0 0 #347fc7;
+    font-weight: 800;
+}
+
+aside nav a:focus-visible,
+.nav-toggle:focus-visible {
+    outline: 3px solid #80baff;
+    outline-offset: 3px;
 }
 
 /* =========================
@@ -464,7 +500,7 @@ section p {
 }
 
 /* =========================
-   연습 목록
+   연습 목록 필터
 ========================= */
 
 #practice-plans {
@@ -473,6 +509,40 @@ section p {
 
 #practice-plans > h3 {
     margin-bottom: 12px;
+}
+
+.plan-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 12px;
+}
+
+#steps .plan-filters button {
+    min-width: 70px;
+    min-height: 38px;
+    margin: 0;
+    padding: 8px 16px;
+    color: #426080;
+    background: #e8f2ff;
+    border: 1px solid #c8def8;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+#steps .plan-filters button:hover {
+    color: #1762b5;
+    background: #d5e8ff;
+    border-color: #a9ccef;
+    box-shadow: none;
+    transform: none;
+}
+
+#steps .plan-filters button.active,
+#steps .plan-filters button[aria-pressed="true"] {
+    color: #ffffff;
+    background: #347fc7;
+    border-color: #347fc7;
 }
 
 #plan-count {
@@ -486,7 +556,8 @@ section p {
     font-weight: 700;
 }
 
-#plan-empty {
+#plan-empty,
+#plan-no-results {
     padding: 16px;
     color: #78899c;
     background: #ffffff;
@@ -508,6 +579,40 @@ section p {
     background: #ffffff;
     border: 1px solid #d5e5f5;
     border-radius: 10px;
+}
+
+#plan-list h4 {
+    margin: 0 0 10px;
+    color: #28649e;
+    font-size: 16px;
+}
+
+#plan-list p {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.plan-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#plan-list .load-plan-button,
+#plan-list .delete-plan-button {
+    margin: 6px 6px 0 0;
+}
+
+#plan-list .delete-plan-button {
+    color: #8d4850;
+    background: #fff0f0;
+    border-color: #f0cece;
+}
+
+#plan-list .delete-plan-button:hover {
+    color: #ffffff;
+    background: #bd5962;
+    border-color: #bd5962;
 }
 
 #plan-message,
@@ -785,10 +890,33 @@ footer {
     aside {
         position: static;
         width: 100%;
-        padding: 18px;
+        padding: 16px;
+    }
+
+    .nav-heading {
+        align-items: center;
+    }
+
+    aside h2 {
+        margin: 0;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
 
     aside nav {
+        display: none;
+        margin-top: 14px;
+    }
+
+    aside nav.is-open {
+        display: block;
+    }
+
+    aside nav ul {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 6px;
@@ -798,6 +926,11 @@ footer {
         padding: 9px;
         background: #f5f9ff;
         font-size: 13px;
+    }
+
+    aside nav a.current,
+    aside nav a[aria-current="location"] {
+        background: #dcecff;
     }
 
     .content {
@@ -883,7 +1016,7 @@ footer {
         height: 24px;
     }
 
-    aside nav {
+    aside nav ul {
         grid-template-columns: 1fr;
     }
 

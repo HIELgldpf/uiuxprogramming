@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -19,12 +20,25 @@
 
     <main>
         <aside>
-            <h2>CONTENTS</h2>
-            <nav>
-                <a href="#about">소개: 스피드런에 대해</a>
-                <a href="#features">정보: 스피드런의 흐름</a>
-                <a href="#steps">플레이 방법</a>
-                <a href="#feedback">의견 남기기</a>
+            <div class="nav-heading">
+                <h2>CONTENTS</h2>
+                <button
+                    type="button"
+                    id="nav-toggle"
+                    class="nav-toggle"
+                    aria-expanded="false"
+                    aria-controls="side-nav">
+                    목차 열기
+                </button>
+            </div>
+
+            <nav id="side-nav" class="side-nav" aria-label="페이지 목차">
+                <ul>
+                    <li><a href="#about">소개: 스피드런에 대해</a></li>
+                    <li><a href="#features">정보: 스피드런의 흐름</a></li>
+                    <li><a href="#steps">플레이 방법</a></li>
+                    <li><a href="#feedback">의견 남기기</a></li>
+                </ul>
             </nav>
         </aside>
 
@@ -211,14 +225,35 @@
                     <p>
                         완료한 연습 계획을 저장하고 나중에 다시 불러올 수 있습니다.
                     </p>
-                    <p id="plan-count" aria-live="polite">저장된 계획: 0개</p>
+
+                    <div class="plan-filters" aria-label="연습 목록 필터">
+                        <button type="button" class="plan-filter active"
+                            data-filter="all" aria-pressed="true">
+                            전체
+                        </button>
+                        <button type="button" class="plan-filter"
+                            data-filter="rsg" aria-pressed="false">
+                            RSG
+                        </button>
+                        <button type="button" class="plan-filter"
+                            data-filter="ssg" aria-pressed="false">
+                            SSG
+                        </button>
+                    </div>
+
+                    <p id="plan-count" aria-live="polite">
+                        표시된 계획: 0개
+                    </p>
                     <p id="plan-empty">저장된 연습 계획이 없습니다.</p>
+                    <p id="plan-no-results" hidden>
+                        선택한 분류에 해당하는 연습 계획이 없습니다.
+                    </p>
+
                     <div id="plan-list"></div>
                     <p id="plan-message" role="status" aria-live="polite"></p>
                 </div>
             </section>
 
-            <!-- 9주차 과제: 의견 입력 폼 -->
             <section id="feedback">
                 <h2>의견 남기기</h2>
                 <p>마인크래프트 스피드런 가이드에 대한 의견을 남겨주세요.</p>
@@ -245,8 +280,7 @@
                             maxlength="300"
                             placeholder="10자 이상 300자 이하로 입력하세요."
                             required
-                            aria-describedby="opinion-count opinion-error">
-                        </textarea>
+                            aria-describedby="opinion-count opinion-error"></textarea>
                         <p id="opinion-count" aria-live="polite">0 / 300자</p>
                         <p class="field-error" id="opinion-error"></p>
                     </div>
