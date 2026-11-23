@@ -1,4 +1,3 @@
-
 const tabs = document.querySelectorAll(".speedrun-tab");
 const panels = document.querySelectorAll(".tab-panel");
 
@@ -88,20 +87,25 @@ function updateNavForViewport() {
 
     if (isMobile) {
         sideNav.classList.remove("is-open");
+        sideNav.hidden = true;
         navToggle.setAttribute("aria-expanded", "false");
         navToggle.textContent = "목차 열기";
     } else {
         sideNav.classList.remove("is-open");
+        sideNav.hidden = false;
         navToggle.setAttribute("aria-expanded", "true");
         navToggle.textContent = "목차 닫기";
     }
 }
 
 navToggle.addEventListener("click", function () {
-    const isOpen = sideNav.classList.toggle("is-open");
+    const isOpen = navToggle.getAttribute("aria-expanded") === "true";
 
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-    navToggle.textContent = isOpen ? "목차 닫기" : "목차 열기";
+    sideNav.hidden = isOpen;
+    sideNav.classList.toggle("is-open", !isOpen);
+
+    navToggle.setAttribute("aria-expanded", String(!isOpen));
+    navToggle.textContent = isOpen ? "목차 열기" : "목차 닫기";
 });
 
 // 메뉴를 선택하면 현재 위치를 갱신하고 모바일 메뉴 닫기
@@ -111,6 +115,7 @@ navLinks.forEach(function (link) {
 
         if (window.innerWidth <= 650) {
             sideNav.classList.remove("is-open");
+            sideNav.hidden = true;
             navToggle.setAttribute("aria-expanded", "false");
             navToggle.textContent = "목차 열기";
         }
@@ -171,21 +176,48 @@ function savePlans() {
 // 탭 전환
 // ======================================
 
-tabs.forEach(function (tab) {
+function selectTab(selectedTab, moveFocus) {
+    const selectedName = selectedTab.dataset.tab;
+
+    tabs.forEach(function (item) {
+        const isSelected = item === selectedTab;
+
+        item.classList.toggle("active", isSelected);
+        item.setAttribute("aria-selected", String(isSelected));
+        item.tabIndex = isSelected ? 0 : -1;
+    });
+
+    panels.forEach(function (panel) {
+        panel.hidden = panel.id !== "panel-" + selectedName;
+    });
+
+    if (moveFocus) {
+        selectedTab.focus();
+    }
+}
+
+tabs.forEach(function (tab, index) {
     tab.addEventListener("click", function () {
-        const selectedTab = tab.dataset.tab;
+        selectTab(tab, false);
+    });
 
-        tabs.forEach(function (item) {
-            const isSelected = item === tab;
+    tab.addEventListener("keydown", function (event) {
+        let nextIndex = index;
 
-            item.classList.toggle("active", isSelected);
-            item.setAttribute("aria-selected", String(isSelected));
-            item.tabIndex = isSelected ? 0 : -1;
-        });
+        if (event.key === "ArrowRight") {
+            nextIndex = (index + 1) % tabs.length;
+        } else if (event.key === "ArrowLeft") {
+            nextIndex = (index - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+            nextIndex = 0;
+        } else if (event.key === "End") {
+            nextIndex = tabs.length - 1;
+        } else {
+            return;
+        }
 
-        panels.forEach(function (panel) {
-            panel.hidden = panel.id !== "panel-" + selectedTab;
-        });
+        event.preventDefault();
+        selectTab(tabs[nextIndex], true);
     });
 });
 
@@ -240,6 +272,7 @@ function showFlowStep(step) {
 // 연습 시작
 document.querySelector("#flow-start-button").addEventListener("click", function () {
     showFlowStep("select");
+    speedrunType.focus();
 });
 
 // 처음으로
@@ -252,6 +285,7 @@ document.querySelector("#flow-cancel-button").addEventListener("click", function
     flowError.textContent = "";
 
     showFlowStep("start");
+    document.querySelector("#flow-start-button").focus();
 });
 
 // 선택 확인
@@ -262,6 +296,15 @@ document.querySelector("#flow-next-button").addEventListener("click", function (
 
     if (type === "" || version === "" || experience === "") {
         flowError.textContent = "종목, 버전, 숙련도를 모두 선택해 주세요.";
+
+        if (type === "") {
+            speedrunType.focus();
+        } else if (version === "") {
+            minecraftVersion.focus();
+        } else {
+            experienceInput.focus();
+        }
+
         return;
     }
 
@@ -276,11 +319,13 @@ document.querySelector("#flow-next-button").addEventListener("click", function (
 
     flowError.textContent = "";
     showFlowStep("confirm");
+    document.querySelector("#flow-back-button").focus();
 });
 
 // 이전 단계
 document.querySelector("#flow-back-button").addEventListener("click", function () {
     showFlowStep("select");
+    speedrunType.focus();
 });
 
 // 선택 완료
@@ -315,6 +360,7 @@ document.querySelector("#flow-complete-button").addEventListener("click", functi
     document.querySelector("#complete-guide").textContent = guide;
     savePlanMessage.textContent = "";
     showFlowStep("complete");
+    savePlanButton.focus();
 });
 
 // 다시 시작
@@ -335,6 +381,7 @@ document.querySelector("#flow-restart-button").addEventListener("click", functio
     savePlanMessage.textContent = "";
 
     showFlowStep("start");
+    document.querySelector("#flow-start-button").focus();
 });
 
 // ======================================
@@ -390,12 +437,14 @@ function renderPlans() {
         loadButton.textContent = "불러오기";
         loadButton.className = "load-plan-button";
         loadButton.dataset.id = plan.id;
+        loadButton.setAttribute("aria-label", typeNames[plan.type] + " 계획 불러오기");
 
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
         deleteButton.textContent = "삭제";
         deleteButton.className = "delete-plan-button";
         deleteButton.dataset.id = plan.id;
+        deleteButton.setAttribute("aria-label", typeNames[plan.type] + " 계획 삭제");
 
         actions.append(loadButton, deleteButton);
         card.append(title, version, experience, actions);
@@ -413,6 +462,10 @@ planFilterButtons.forEach(function (button) {
 
             item.classList.toggle("active", isSelected);
             item.setAttribute("aria-pressed", String(isSelected));
+
+            item.textContent = isSelected
+                ? item.dataset.label + " (선택됨)"
+                : item.dataset.label;
         });
 
         planMessage.textContent = "";
@@ -508,6 +561,8 @@ planList.addEventListener("click", function (event) {
             block: "start"
         });
 
+        speedrunType.focus();
+
         planMessage.textContent =
             "저장한 계획을 불러왔습니다. 내용을 확인하거나 수정할 수 있습니다.";
         planMessage.className = "feedback-success";
@@ -562,7 +617,12 @@ const emailError = document.querySelector("#email-error");
 const feedbackList = document.querySelector("#feedback-list");
 const feedbackCount = document.querySelector("#feedback-count");
 
+const feedbackComplete = document.querySelector("#feedback-complete");
+const feedbackCompleteContext = document.querySelector("#feedback-complete-context");
+
 const FEEDBACK_STORAGE_KEY = "minecraftSpeedrunFeedback";
+
+let isSubmittingFeedback = false;
 
 // 저장된 의견 불러오기
 function loadFeedbacks() {
@@ -604,7 +664,6 @@ opinionInput.addEventListener("input", function () {
     }
 
     feedbackMessage.textContent = "";
-    feedbackMessage.className = "";
 });
 
 // 의견 유형 변경 시 오류 제거
@@ -636,6 +695,8 @@ replyCheck.addEventListener("change", function () {
     if (!isChecked) {
         emailInput.value = "";
         clearError(emailInput, emailError);
+    } else {
+        emailInput.focus();
     }
 
     feedbackMessage.textContent = "";
@@ -729,8 +790,11 @@ function renderFeedbacks() {
 feedbackForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
+    if (isSubmittingFeedback) {
+        return;
+    }
+
     feedbackMessage.textContent = "";
-    feedbackMessage.className = "";
 
     if (!validateFeedbackForm()) {
         feedbackMessage.textContent = "입력 내용을 확인해주세요.";
@@ -748,15 +812,22 @@ feedbackForm.addEventListener("submit", function (event) {
     }
 
     // 중복 제출 방지
+    isSubmittingFeedback = true;
     submitButton.disabled = true;
     submitButton.textContent = "저장 중...";
 
     feedbackMessage.textContent = "의견을 저장하고 있습니다.";
 
+    // 제출 시점의 연습 조건 저장
+    const selectedType = speedrunType.value;
+    const selectedVersion = minecraftVersion.value;
+
     const newFeedback = {
         category: feedbackCategory.value,
         opinion: opinionInput.value.trim(),
         email: replyCheck.checked ? emailInput.value.trim() : "",
+        speedrunType: typeNames[selectedType] || "선택 정보 없음",
+        version: selectedVersion || "선택 정보 없음",
         date: new Date().toLocaleString()
     };
 
@@ -775,6 +846,13 @@ feedbackForm.addEventListener("submit", function (event) {
                 "의견이 성공적으로 저장되었습니다.";
             feedbackMessage.className = "feedback-success";
 
+            // 의견 제출 완료 화면에 연습 조건 표시
+            feedbackCompleteContext.textContent =
+                "의견 대상 종목: " + newFeedback.speedrunType +
+                " / 마인크래프트 버전: " + newFeedback.version;
+
+            feedbackComplete.hidden = false;
+
             feedbackForm.reset();
 
             emailInput.disabled = true;
@@ -789,12 +867,18 @@ feedbackForm.addEventListener("submit", function (event) {
 
             renderFeedbacks();
 
+            feedbackComplete.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
         } catch (error) {
             feedbackMessage.textContent =
                 "저장에 실패했습니다. 입력 내용을 유지했으니 다시 시도해주세요.";
             feedbackMessage.className = "feedback-error";
 
         } finally {
+            isSubmittingFeedback = false;
             submitButton.disabled = false;
             submitButton.textContent = "의견 제출";
         }

@@ -33,10 +33,25 @@ button {
     cursor: pointer;
 }
 
+button:disabled {
+    cursor: not-allowed;
+}
+
 img {
     display: block;
     max-width: 100%;
     height: auto;
+}
+
+/* 키보드 포커스 표시 */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex="0"]:focus-visible {
+    outline: 3px solid #155da7;
+    outline-offset: 3px;
 }
 
 /* =========================
@@ -175,10 +190,14 @@ aside nav a[aria-current="location"] {
     font-weight: 800;
 }
 
-aside nav a:focus-visible,
-.nav-toggle:focus-visible {
-    outline: 3px solid #80baff;
-    outline-offset: 3px;
+aside nav a[aria-current="location"]::before {
+    content: "현재 위치: ";
+    font-size: 11px;
+}
+
+/* hidden 속성이 모바일 메뉴에 정상 적용되도록 설정 */
+#side-nav[hidden] {
+    display: none !important;
 }
 
 /* =========================
@@ -234,7 +253,7 @@ section p {
 
 .image-description {
     margin: 0 0 24px;
-    color: #70839a;
+    color: #536980;
     text-align: center;
     font-size: 13px;
 }
@@ -288,9 +307,12 @@ section p {
     font-weight: 700;
 }
 
-.speedrun-tab:focus-visible {
-    outline: 3px solid #80baff;
-    outline-offset: 3px;
+/* 선택 상태를 색상 외에도 글자로 표시 */
+.speedrun-tab[aria-selected="true"]::after {
+    content: " (선택됨)";
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .tab-panel {
@@ -393,7 +415,6 @@ section p {
     background: #ffffff;
     border: 1px solid #c8d9ec;
     border-radius: 10px;
-    outline: none;
     transition:
         border-color 0.2s ease,
         box-shadow 0.2s ease;
@@ -403,13 +424,13 @@ section p {
     border-color: #8eb9e8;
 }
 
-#steps select:focus {
+#steps select:focus-visible {
     border-color: #4b94e5;
     box-shadow: 0 0 0 3px rgba(75, 148, 229, 0.14);
 }
 
 #steps select:disabled {
-    color: #8b9bad;
+    color: #687b90;
     background: #edf1f6;
     cursor: not-allowed;
 }
@@ -417,7 +438,7 @@ section p {
 #speedrun-description {
     margin: 12px 0 22px;
     padding: 13px 15px;
-    color: #42678c;
+    color: #355b80;
     background: #eaf4ff;
     border-left: 4px solid #75aeea;
     border-radius: 7px;
@@ -460,14 +481,6 @@ section p {
     border-color: #2369ad;
     box-shadow: 0 4px 10px rgba(35, 105, 173, 0.18);
     transform: translateY(-1px);
-}
-
-#steps button:focus-visible,
-#feedback-form button:focus-visible,
-#save-plan-button:focus-visible,
-#plan-list button:focus-visible {
-    outline: 3px solid #a7d0ff;
-    outline-offset: 3px;
 }
 
 #steps button:disabled,
@@ -541,8 +554,13 @@ section p {
 #steps .plan-filters button.active,
 #steps .plan-filters button[aria-pressed="true"] {
     color: #ffffff;
-    background: #347fc7;
-    border-color: #347fc7;
+    background: #28649e;
+    border-color: #28649e;
+}
+
+/* 선택된 필터는 체크 표시와 글자로도 구분 */
+#steps .plan-filters button[aria-pressed="true"] {
+    font-weight: 800;
 }
 
 #plan-count {
@@ -559,7 +577,7 @@ section p {
 #plan-empty,
 #plan-no-results {
     padding: 16px;
-    color: #78899c;
+    color: #536980;
     background: #ffffff;
     border: 1px dashed #cbd9e8;
     border-radius: 10px;
@@ -604,20 +622,20 @@ section p {
 }
 
 #plan-list .delete-plan-button {
-    color: #8d4850;
+    color: #8d303c;
     background: #fff0f0;
-    border-color: #f0cece;
+    border-color: #e8bfc3;
 }
 
 #plan-list .delete-plan-button:hover {
     color: #ffffff;
-    background: #bd5962;
-    border-color: #bd5962;
+    background: #a93643;
+    border-color: #a93643;
 }
 
 #plan-message,
 #save-plan-message {
-    color: #35764e;
+    color: #24613b;
     font-size: 14px;
 }
 
@@ -656,7 +674,6 @@ section p {
     background: #fbfdff;
     border: 1px solid #c8d9ec;
     border-radius: 10px;
-    outline: none;
     font: inherit;
     transition:
         border-color 0.2s ease,
@@ -669,9 +686,9 @@ section p {
     resize: vertical;
 }
 
-#feedback-form input:focus,
-#feedback-form select:focus,
-#feedback-form textarea:focus {
+#feedback-form input:focus-visible,
+#feedback-form select:focus-visible,
+#feedback-form textarea:focus-visible {
     background: #ffffff;
     border-color: #4b94e5;
     box-shadow: 0 0 0 3px rgba(75, 148, 229, 0.14);
@@ -679,7 +696,8 @@ section p {
 
 #feedback-form input::placeholder,
 #feedback-form textarea::placeholder {
-    color: #91a2b5;
+    color: #687b90;
+    opacity: 1;
 }
 
 /* 체크박스 */
@@ -711,7 +729,7 @@ section p {
 }
 
 #feedback-form input:disabled {
-    color: #8b9bad;
+    color: #687b90;
     background: #edf1f6;
     cursor: not-allowed;
 }
@@ -720,7 +738,7 @@ section p {
 
 #opinion-count {
     margin: 8px 0 0;
-    color: #71849a;
+    color: #536980;
     text-align: right;
     font-size: 12px;
 }
@@ -730,23 +748,26 @@ section p {
 .field-error {
     min-height: 0;
     margin: 5px 0 0;
-    color: #c43e4b;
+    color: #a92332;
     font-size: 13px;
+    font-weight: 600;
 }
 
 #feedback-form [aria-invalid="true"] {
-    border: 2px solid #d93025;
+    border: 2px solid #b42332;
     background: #fffafa;
 }
 
 .feedback-error {
-    color: #c43e4b;
+    color: #a92332;
     font-size: 14px;
+    font-weight: 600;
 }
 
 .feedback-success {
-    color: #287747;
+    color: #24613b;
     font-size: 14px;
+    font-weight: 600;
 }
 
 /* 제출 및 초기화 버튼 */
@@ -774,6 +795,29 @@ section p {
     min-height: 22px;
     margin-top: 12px;
     font-size: 14px;
+}
+
+#feedback-complete {
+    margin-top: 22px;
+    padding: 20px;
+    background: #edf7f0;
+    border: 1px solid #b8d9c2;
+    border-left: 4px solid #35764e;
+    border-radius: 12px;
+}
+
+#feedback-complete[hidden] {
+    display: none;
+}
+
+#feedback-complete h3 {
+    margin-bottom: 12px;
+    color: #24613b;
+}
+
+#feedback-complete p {
+    margin-bottom: 8px;
+    color: #28583a;
 }
 
 #feedback-result {
@@ -815,7 +859,7 @@ section p {
 #feedback-list li small {
     display: block;
     margin-top: 5px;
-    color: #8292a4;
+    color: #536980;
     font-size: 11px;
 }
 
@@ -825,7 +869,7 @@ section p {
 
 footer {
     padding: 28px 20px;
-    color: #71849a;
+    color: #536980;
     background: #e3edf8;
     border-top: 1px solid #d3e1f0;
     text-align: center;
@@ -960,6 +1004,10 @@ footer {
         padding: 11px 5px;
         font-size: 12px;
         overflow-wrap: break-word;
+    }
+
+    .speedrun-tab[aria-selected="true"]::after {
+        font-size: 10px;
     }
 
     .tab-panel {

@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="마인크래프트 스피드런을 처음 시작하는 사람을 위한 가이드입니다.">
     <title>마인크래프트 스피드런 소개</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -54,12 +54,12 @@
                     기본적인 진행 방법과 필요한 정보를 쉽게 확인할 수 있습니다.
                 </p>
 
-                <img src="images/any.png" alt="랜덤시드 Any% 플레이 화면(dwoh)">
+                <img src="images/any.png" alt="무작위 시드에서 엔더 드래곤 처치를 목표로 하는 RSG Any% 플레이 화면">
                 <p class="image-description">
                     무작위 시드에서 엔딩 크레딧을 빠르게 띄우는 RSG Any% (dwoh)
                 </p>
 
-                <img src="images/inv.png" alt="셋시드 인벤토리 다 채우기 플레이 화면(galaxy1010_w)">
+                <img src="images/inv.png" alt="정해진 시드에서 인벤토리를 채우는 SSG Full Inventory 플레이 화면">
                 <p class="image-description">
                     정해둔 시드에서 보관함 칸을 빠르게 채우는 SSG Full Inventory (galaxy1010_w)
                 </p>
@@ -71,7 +71,7 @@
                 <div class="speedrun-tabs" role="tablist" aria-label="스피드런 정보">
                     <button type="button" class="speedrun-tab active"
                         id="tab-info" role="tab" aria-selected="true"
-                        aria-controls="panel-info" data-tab="info">
+                        aria-controls="panel-info" data-tab="info" tabindex="0">
                         스피드런 기본 정보
                     </button>
 
@@ -89,7 +89,7 @@
                 </div>
 
                 <div class="tab-panel" id="panel-info"
-                    role="tabpanel" aria-labelledby="tab-info">
+                    role="tabpanel" aria-labelledby="tab-info" tabindex="0">
                     <h3>스피드런 기본 정보</h3>
                     <p>
                         스피드런은 다양한 종목들이 있으며, 저마다 규칙이 조금씩 다릅니다.
@@ -103,7 +103,7 @@
                 </div>
 
                 <div class="tab-panel" id="panel-flow"
-                    role="tabpanel" aria-labelledby="tab-flow" hidden>
+                    role="tabpanel" aria-labelledby="tab-flow" tabindex="0" hidden>
                     <h3>Any% Glitchless 진행 과정</h3>
 
                     <div class="feature-list">
@@ -140,7 +140,7 @@
                 </div>
 
                 <div class="tab-panel" id="panel-tips"
-                    role="tabpanel" aria-labelledby="tab-tips" hidden>
+                    role="tabpanel" aria-labelledby="tab-tips" tabindex="0" hidden>
                     <h3>초보자 팁</h3>
                     <p>
                         무작정 빠르게 플레이하기보다는 필요한 기술과 정보를 익힌 후
@@ -226,17 +226,17 @@
                         완료한 연습 계획을 저장하고 나중에 다시 불러올 수 있습니다.
                     </p>
 
-                    <div class="plan-filters" aria-label="연습 목록 필터">
+                    <div class="plan-filters" role="group" aria-label="연습 목록 분류">
                         <button type="button" class="plan-filter active"
-                            data-filter="all" aria-pressed="true">
+                            data-filter="all" data-label="전체" aria-pressed="true">
                             전체
                         </button>
                         <button type="button" class="plan-filter"
-                            data-filter="rsg" aria-pressed="false">
+                            data-filter="rsg" data-label="RSG" aria-pressed="false">
                             RSG
                         </button>
                         <button type="button" class="plan-filter"
-                            data-filter="ssg" aria-pressed="false">
+                            data-filter="ssg" data-label="SSG" aria-pressed="false">
                             SSG
                         </button>
                     </div>
@@ -261,7 +261,8 @@
                 <form id="feedback-form" novalidate>
                     <div class="form-group">
                         <label for="feedback-category">의견 유형</label>
-                        <select id="feedback-category" required>
+                        <select id="feedback-category" required
+                            aria-describedby="category-error">
                             <option value="">유형을 선택하세요</option>
                             <option value="질문">질문</option>
                             <option value="정보 오류">정보 오류</option>
@@ -310,6 +311,12 @@
 
                     <p id="feedback-message" role="status" aria-live="polite"></p>
                 </form>
+
+                <div id="feedback-complete" hidden aria-live="polite">
+                    <h3>의견 제출 완료</h3>
+                    <p id="feedback-complete-context"></p>
+                    <p>선택한 연습 조건을 확인한 뒤 의견을 저장했습니다.</p>
+                </div>
 
                 <div id="feedback-result">
                     <h3>제출된 의견</h3>
