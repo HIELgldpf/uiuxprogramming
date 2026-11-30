@@ -106,36 +106,145 @@
                     role="tabpanel" aria-labelledby="tab-flow" tabindex="0" hidden>
                     <h3>Any% Glitchless 진행 과정</h3>
 
-                    <div class="feature-list">
-                        <div class="feature-card">
-                            <h4>오버월드</h4>
-                            <p>도구와 네더 차원에 입장하기 위한 포탈 재료를 모읍니다.</p>
-                        </div>
+                    <p class="accordion-help">각 단계를 선택하면 해당 구간에서 해야 할 일을 확인할 수 있습니다.</p>
+                    <div class="feature-list" id="speedrun-flow-accordion">
+                        <article class="feature-card accordion-item">
+                            <h4 class="accordion-heading">
+                                <button
+                                    type="button"
+                                    class="accordion-trigger"
+                                    id="accordion-trigger-overworld"
+                                    aria-expanded="false"
+                                    aria-controls="accordion-panel-overworld">
+                                    <span>오버월드</span>
+                                    <span class="accordion-state">펼치기</span>
+                                    <span class="accordion-indicator" aria-hidden="true"></span>
+                                </button>
+                            </h4>
+                            <div
+                                class="accordion-panel"
+                                id="accordion-panel-overworld"
+                                role="region"
+                                aria-labelledby="accordion-trigger-overworld"
+                                hidden>
+                                <p>도구와 네더 차원에 입장하기 위한 포탈 재료를 모읍니다.</p>
+                            </div>
+                        </article>
 
-                        <div class="feature-card">
-                            <h4>바스티온</h4>
-                            <p>바스티온에서 피글린과 거래해 필요한 아이템을 얻습니다.</p>
-                        </div>
+                        <article class="feature-card accordion-item">
+                            <h4 class="accordion-heading">
+                                <button
+                                    type="button"
+                                    class="accordion-trigger"
+                                    id="accordion-trigger-bastion"
+                                    aria-expanded="false"
+                                    aria-controls="accordion-panel-bastion">
+                                    <span>바스티온</span>
+                                    <span class="accordion-state">펼치기</span>
+                                    <span class="accordion-indicator" aria-hidden="true"></span>
+                                </button>
+                            </h4>
+                            <div
+                                class="accordion-panel"
+                                id="accordion-panel-bastion"
+                                role="region"
+                                aria-labelledby="accordion-trigger-bastion"
+                                hidden>
+                                <p>바스티온에서 피글린과 거래해 필요한 아이템을 얻습니다.</p>
+                            </div>
+                        </article>
 
-                        <div class="feature-card">
-                            <h4>포트리스</h4>
-                            <p>블레이즈를 잡아 엔더의 눈 제작에 필요한 재료를 얻습니다.</p>
-                        </div>
+                        <article class="feature-card accordion-item">
+                            <h4 class="accordion-heading">
+                                <button
+                                    type="button"
+                                    class="accordion-trigger"
+                                    id="accordion-trigger-fortress"
+                                    aria-expanded="false"
+                                    aria-controls="accordion-panel-fortress">
+                                    <span>포트리스</span>
+                                    <span class="accordion-state">펼치기</span>
+                                    <span class="accordion-indicator" aria-hidden="true"></span>
+                                </button>
+                            </h4>
+                            <div
+                                class="accordion-panel"
+                                id="accordion-panel-fortress"
+                                role="region"
+                                aria-labelledby="accordion-trigger-fortress"
+                                hidden>
+                                <p>블레이즈를 잡아 엔더의 눈 제작에 필요한 재료를 얻습니다.</p>
+                            </div>
+                        </article>
 
-                        <div class="feature-card">
-                            <h4>블라인드</h4>
-                            <p>오버월드로 돌아와 엔더 유적의 위치를 찾습니다.</p>
-                        </div>
+                        <article class="feature-card accordion-item">
+                            <h4 class="accordion-heading">
+                                <button
+                                    type="button"
+                                    class="accordion-trigger"
+                                    id="accordion-trigger-blind"
+                                    aria-expanded="false"
+                                    aria-controls="accordion-panel-blind">
+                                    <span>블라인드</span>
+                                    <span class="accordion-state">펼치기</span>
+                                    <span class="accordion-indicator" aria-hidden="true"></span>
+                                </button>
+                            </h4>
+                            <div
+                                class="accordion-panel"
+                                id="accordion-panel-blind"
+                                role="region"
+                                aria-labelledby="accordion-trigger-blind"
+                                hidden>
+                                <p>오버월드로 돌아와 엔더 유적의 위치를 찾습니다.</p>
+                            </div>
+                        </article>
 
-                        <div class="feature-card">
-                            <h4>엔드 포탈</h4>
-                            <p>엔더의 눈으로 포탈을 활성화하고 엔드로 이동합니다.</p>
-                        </div>
+                        <article class="feature-card accordion-item">
+                            <h4 class="accordion-heading">
+                                <button
+                                    type="button"
+                                    class="accordion-trigger"
+                                    id="accordion-trigger-portal"
+                                    aria-expanded="false"
+                                    aria-controls="accordion-panel-portal">
+                                    <span>엔드 포탈</span>
+                                    <span class="accordion-state">펼치기</span>
+                                    <span class="accordion-indicator" aria-hidden="true"></span>
+                                </button>
+                            </h4>
+                            <div
+                                class="accordion-panel"
+                                id="accordion-panel-portal"
+                                role="region"
+                                aria-labelledby="accordion-trigger-portal"
+                                hidden>
+                                <p>엔더의 눈으로 포탈을 활성화하고 엔드로 이동합니다.</p>
+                            </div>
+                        </article>
 
-                        <div class="feature-card">
-                            <h4>엔드</h4>
-                            <p>엔더 드래곤을 처치하고 엔딩 크레딧을 띄웁니다.</p>
-                        </div>
+                        <article class="feature-card accordion-item">
+                            <h4 class="accordion-heading">
+                                <button
+                                    type="button"
+                                    class="accordion-trigger"
+                                    id="accordion-trigger-end"
+                                    aria-expanded="false"
+                                    aria-controls="accordion-panel-end">
+                                    <span>엔드</span>
+                                    <span class="accordion-state">펼치기</span>
+                                    <span class="accordion-indicator" aria-hidden="true"></span>
+                                </button>
+                            </h4>
+                            <div
+                                class="accordion-panel"
+                                id="accordion-panel-end"
+                                role="region"
+                                aria-labelledby="accordion-trigger-end"
+                                hidden>
+                                <p>엔더 드래곤을 처치하고 엔딩 크레딧을 띄웁니다.</p>
+                            </div>
+                        </article>
                     </div>
                 </div>
 

@@ -222,6 +222,42 @@ tabs.forEach(function (tab, index) {
 });
 
 // ======================================
+// 스피드런 진행 과정 아코디언
+// ======================================
+
+const flowAccordion = document.querySelector("#speedrun-flow-accordion");
+
+// 공통 상태 변경 함수: 버튼의 상태와 연결된 패널을 함께 갱신
+function setAccordionState(button, isExpanded) {
+    const panelId = button.getAttribute("aria-controls");
+    const panel = document.getElementById(panelId);
+
+    if (!panel) {
+        return;
+    }
+
+    button.setAttribute("aria-expanded", String(isExpanded));
+    const stateLabel = button.querySelector(".accordion-state");
+    if (stateLabel) {
+        stateLabel.textContent = isExpanded ? "접기" : "펼치기";
+    }
+    panel.hidden = !isExpanded;
+    button.closest(".accordion-item").classList.toggle("is-expanded", isExpanded);
+}
+
+// 이벤트 위임으로 여러 아코디언 항목에 같은 동작을 재사용
+flowAccordion.addEventListener("click", function (event) {
+    const button = event.target.closest(".accordion-trigger");
+
+    if (!button || !flowAccordion.contains(button)) {
+        return;
+    }
+
+    const isExpanded = button.getAttribute("aria-expanded") === "true";
+    setAccordionState(button, !isExpanded);
+});
+
+// ======================================
 // 연습 준비 기능
 // ======================================
 
