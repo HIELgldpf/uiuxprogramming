@@ -1194,3 +1194,264 @@ footer {
     border-color: #9fc8f4;
     box-shadow: 0 4px 12px rgba(39, 105, 180, 0.08);
 }
+
+
+/* =========================
+   다크 모드
+========================= */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+    }
+
+    body {
+        background: #19232b;
+        color: #dce6ed;
+    }
+
+    header {
+        background: linear-gradient(135deg, #263d4c, #304d59);
+        border-bottom-color: #405966;
+    }
+
+    .site-title {
+        color: #b6d8e8;
+    }
+
+    header > p {
+        color: #c0d4df;
+    }
+
+    aside,
+    section {
+        background: #24313a;
+        border-color: #3b4c57;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    aside h2,
+    section > h2,
+    section h3,
+    .tab-panel h3,
+    #steps h3,
+    #practice-plans > h3,
+    #feedback-complete h3,
+    #feedback-result h3 {
+        color: #a9cfe2;
+    }
+
+    section > h2 {
+        border-bottom-color: #405968;
+    }
+
+    aside nav a {
+        color: #c0d0da;
+    }
+
+    aside nav a:hover,
+    .nav-toggle {
+        color: #c5e4f3;
+        background: #344b59;
+        border-color: #526c7b;
+    }
+
+    aside nav a.current,
+    aside nav a[aria-current="location"] {
+        color: #d0eafa;
+        background: #354f60;
+        box-shadow: inset 3px 0 0 #79b6d5;
+    }
+
+    .image-description,
+    .accordion-help,
+    .feature-card p,
+    #plan-count,
+    #opinion-count,
+    #feedback-count,
+    #feedback-list li small {
+        color: #aebfc9;
+    }
+
+    .speedrun-tab {
+        color: #c1d1db;
+        background: #2b3b46;
+        border-color: #435967;
+    }
+
+    .speedrun-tab:hover {
+        background: #354c5a;
+    }
+
+    .speedrun-tab.active,
+    .speedrun-tab[aria-selected="true"] {
+        color: #e1f2fa;
+        background: #365a6d;
+        border-color: #638da3;
+    }
+
+    .tab-panel,
+    .feature-card,
+    #flow-start,
+    #flow-select,
+    #flow-confirm,
+    #flow-complete,
+    #practice-plans,
+    #plan-list > div,
+    #plan-list > article,
+    #feedback-complete {
+        background: #293943;
+        border-color: #435762;
+    }
+
+    .feature-card:hover {
+        border-color: #66899a;
+    }
+
+    .accordion-trigger {
+        color: #d8e5ec;
+    }
+
+    .accordion-trigger:hover {
+        background: #344a56;
+    }
+
+    .accordion-state,
+    .accordion-indicator {
+        color: #a9cfe2;
+    }
+
+    #steps select,
+    #feedback-form input[type="email"],
+    #feedback-form select,
+    #feedback-form textarea {
+        color: #e0e9ee;
+        background: #1e2b34;
+        border-color: #536875;
+    }
+
+    #steps select:focus-visible,
+    #feedback-form input:focus-visible,
+    #feedback-form select:focus-visible,
+    #feedback-form textarea:focus-visible {
+        border-color: #83b9d3;
+    }
+
+    #steps select:disabled,
+    #feedback-form input:disabled {
+        color: #9aaab4;
+        background: #303d46;
+    }
+
+    #speedrun-description,
+    #plan-empty,
+    #plan-no-results,
+    #plan-list p,
+    #feedback-list li {
+        color: #c0ced6;
+        background: #2b3a44;
+        border-color: #465a66;
+    }
+
+    #steps button,
+    #feedback-form button,
+    #save-plan-button,
+    #plan-list button {
+        color: #f0f7fa;
+        background: #426f85;
+        border-color: #426f85;
+    }
+
+    #steps button:hover,
+    #feedback-form button:hover,
+    #save-plan-button:hover,
+    #plan-list button:hover {
+        background: #527f94;
+        border-color: #6a9bb1;
+    }
+
+    #flow-cancel-button,
+    #flow-back-button,
+    #flow-restart-button,
+    #steps .plan-filters button {
+        color: #c5d8e2;
+        background: #344651;
+        border-color: #526875;
+    }
+
+    #flow-cancel-button:hover,
+    #flow-back-button:hover,
+    #flow-restart-button:hover,
+    #steps .plan-filters button:hover {
+        background: #405966;
+    }
+
+    #steps .plan-filters button.active,
+    #steps .plan-filters button[aria-pressed="true"] {
+        color: #e4f3fa;
+        background: #3b6275;
+        border-color: #709bb0;
+    }
+
+    #plan-list h4,
+    #feedback-list li strong {
+        color: #c4e0ed;
+    }
+
+    #plan-list .delete-plan-button {
+        color: #ffd9dc;
+        background: #743d47;
+        border-color: #96515b;
+    }
+
+    #plan-list .delete-plan-button:hover {
+        background: #8a4652;
+    }
+
+    #feedback-form input::placeholder,
+    #feedback-form textarea::placeholder {
+        color: #91a3ae;
+    }
+
+    .feedback-error,
+    .field-error {
+        color: #ffb9bf;
+    }
+
+    #feedback-form [aria-invalid="true"] {
+        border-color: #df737d;
+        background: #382a30;
+    }
+
+    .feedback-success,
+    #feedback-result {
+        color: #bce4c7;
+    }
+
+    #feedback-complete p,
+    footer {
+        color: #b4c3cc;
+    }
+
+    footer {
+        background: #202e37;
+        border-top-color: #3b4d58;
+    }
+
+    a {
+        color: #9bc9e1;
+    }
+
+    a:hover {
+        color: #c4e6f5;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    [tabindex="0"]:focus-visible {
+        outline-color: #9acde5;
+    }
+}
