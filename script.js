@@ -55,8 +55,10 @@ const experienceNames = {
 };
 
 const STORAGE_KEY = "minecraftSpeedrunPracticePlans";
+const DRAFT_STORAGE_KEY = "minecraftSpeedrunPracticeDraft";
 
 let currentPlanFilter = "all";
+let isRestoringPracticeDraft = false;
 
 // ======================================
 // 내비게이션 기능
@@ -295,6 +297,7 @@ speedrunType.addEventListener("change", function () {
         descriptions[speedrunType.value] || "스피드런 종목을 선택해 주세요.";
 
     flowError.textContent = "";
+    savePracticeDraft();
 });
 
 // 이용 흐름 화면 전환
@@ -303,7 +306,128 @@ function showFlowStep(step) {
     flowSelect.hidden = step !== "select";
     flowConfirm.hidden = step !== "confirm";
     flowComplete.hidden = step !== "complete";
+
+    savePracticeDraft();
 }
+
+// 임시 연습 계획 저장
+function savePracticeDraft() {
+    if (isRestoringPracticeDraft) {
+        return;
+    }
+
+    let currentStep = "start";
+
+    if (!flowSelect.hidden) {
+        currentStep = "select";
+    } else if (!flowConfirm.hidden) {
+        currentStep = "confirm";
+    } else if (!flowComplete.hidden) {
+        currentStep = "complete";
+    }
+
+    if (currentStep === "start") {
+        clearPracticeDraft();
+        return;
+    }
+
+    const draft = {
+        step: currentStep,
+        type: speedrunType.value,
+        version: minecraftVersion.value,
+        experience: experienceInput.value,
+        confirmType: document.querySelector("#confirm-type").textContent,
+        confirmVersion: document.querySelector("#confirm-version").textContent,
+        confirmExperience: document.querySelector("#confirm-experience").textContent,
+        completeResult: document.querySelector("#complete-result").textContent,
+        completeGuide: document.querySelector("#complete-guide").textContent
+    };
+
+    try {
+        sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+    } catch (error) {
+        // 임시 저장을 사용할 수 없는 경우에도 연습 기능은 계속 이용
+    }
+}
+
+// 임시 연습 계획 삭제
+function clearPracticeDraft() {
+    try {
+        sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+    } catch (error) {
+        // 저장 공간에 접근할 수 없는 경우 무시
+    }
+}
+
+// 새로고침 후 임시 연습 계획 복원
+function restorePracticeDraft() {
+    let savedDraft;
+
+    try {
+        const saved = sessionStorage.getItem(DRAFT_STORAGE_KEY);
+
+        if (!saved) {
+            return;
+        }
+
+        savedDraft = JSON.parse(saved);
+    } catch (error) {
+        clearPracticeDraft();
+        return;
+    }
+
+    if (!savedDraft ||
+        !["select", "confirm", "complete"].includes(savedDraft.step)) {
+        clearPracticeDraft();
+        return;
+    }
+
+    isRestoringPracticeDraft = true;
+
+    speedrunType.value = typeNames[savedDraft.type] ? savedDraft.type : "";
+    updateVersions();
+
+    const availableVersions = versionOptions[speedrunType.value] || [];
+    minecraftVersion.value = availableVersions.includes(savedDraft.version)
+        ? savedDraft.version
+        : "";
+
+    experienceInput.value = experienceNames[savedDraft.experience]
+        ? savedDraft.experience
+        : "";
+
+    speedrunDescription.textContent =
+        descriptions[speedrunType.value] || "스피드런 종목을 선택해 주세요.";
+
+    document.querySelector("#confirm-type").textContent =
+        typeof savedDraft.confirmType === "string" ? savedDraft.confirmType : "";
+
+    document.querySelector("#confirm-version").textContent =
+        typeof savedDraft.confirmVersion === "string" ? savedDraft.confirmVersion : "";
+
+    document.querySelector("#confirm-experience").textContent =
+        typeof savedDraft.confirmExperience === "string" ? savedDraft.confirmExperience : "";
+
+    document.querySelector("#complete-result").textContent =
+        typeof savedDraft.completeResult === "string" ? savedDraft.completeResult : "";
+
+    document.querySelector("#complete-guide").textContent =
+        typeof savedDraft.completeGuide === "string" ? savedDraft.completeGuide : "";
+
+    let restoredStep = savedDraft.step;
+
+    if (restoredStep !== "select" &&
+        (!speedrunType.value || !minecraftVersion.value || !experienceInput.value)) {
+        restoredStep = "select";
+    }
+
+    showFlowStep(restoredStep);
+    isRestoringPracticeDraft = false;
+}
+
+// 버전 및 숙련도 선택 변경 시 임시 저장
+minecraftVersion.addEventListener("change", savePracticeDraft);
+experienceInput.addEventListener("change", savePracticeDraft);
 
 // 연습 시작
 document.querySelector("#flow-start-button").addEventListener("click", function () {
@@ -551,6 +675,7 @@ savePlanButton.addEventListener("click", function () {
         return;
     }
 
+    clearPracticeDraft();
     renderPlans();
 
     savePlanMessage.textContent = "연습 계획을 목록에 저장했습니다.";
@@ -939,5 +1064,6 @@ feedbackForm.addEventListener("reset", function () {
 });
 
 // 페이지를 열 때 저장된 계획과 의견 표시
+restorePracticeDraft();
 renderPlans();
 renderFeedbacks();
