@@ -732,6 +732,16 @@ planList.addEventListener("click", function (event) {
 
     // 계획 삭제
     if (button.classList.contains("delete-plan-button")) {
+        const shouldDelete = window.confirm(
+            typeNames[plan.type] + " 계획을 삭제하시겠습니까? 삭제하면 복구할 수 없습니다."
+        );
+
+        if (!shouldDelete) {
+            planMessage.textContent = "삭제를 취소했습니다.";
+            planMessage.className = "feedback-success";
+            return;
+        }
+
         const index = practicePlans.findIndex(function (item) {
             return item.id === planId;
         });
